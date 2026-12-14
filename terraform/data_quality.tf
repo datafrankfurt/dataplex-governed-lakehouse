@@ -36,6 +36,12 @@ resource "google_dataplex_datascan" "dq_reporting_entity" {
     }
   }
 
+  timeouts {
+    create = "30m"
+    update = "30m"
+    delete = "20m"
+  }
+
   data_quality_spec {
     catalog_publishing_enabled = true
 
@@ -122,6 +128,12 @@ resource "google_dataplex_datascan" "dq_supervisory_metric" {
     trigger {
       on_demand {}
     }
+  }
+
+  timeouts {
+    create = "30m"
+    update = "30m"
+    delete = "20m"
   }
 
   data_quality_spec {
@@ -215,6 +227,12 @@ resource "google_dataplex_datascan" "dq_capital_kpis" {
     }
   }
 
+  timeouts {
+    create = "30m"
+    update = "30m"
+    delete = "20m"
+  }
+
   data_quality_spec {
     catalog_publishing_enabled = true
 
@@ -256,10 +274,9 @@ resource "google_dataplex_datascan" "dq_capital_kpis" {
       column      = "cet1_ratio"
       dimension   = "ACCURACY"
       threshold   = 1.0
-      ignore_null = true
       description = "CET1 ratio is at or above the 4.5% Pillar 1 minimum (CRR Art. 92(1)(a)). A failure is a finding to investigate."
       row_condition_expectation {
-        sql_expression = "cet1_ratio >= 0.045"
+        sql_expression = "cet1_ratio IS NULL OR cet1_ratio >= 0.045"
       }
     }
 
@@ -278,10 +295,9 @@ resource "google_dataplex_datascan" "dq_capital_kpis" {
       column      = "total_risk_exposure_amount_eur_mn"
       dimension   = "VALIDITY"
       threshold   = 1.0
-      ignore_null = true
       description = "Total risk exposure amount is positive."
       row_condition_expectation {
-        sql_expression = "total_risk_exposure_amount_eur_mn > 0"
+        sql_expression = "total_risk_exposure_amount_eur_mn IS NULL OR total_risk_exposure_amount_eur_mn > 0"
       }
     }
 
@@ -325,6 +341,12 @@ resource "google_dataplex_datascan" "profile" {
     trigger {
       on_demand {}
     }
+  }
+
+  timeouts {
+    create = "30m"
+    update = "30m"
+    delete = "20m"
   }
 
   data_profile_spec {
