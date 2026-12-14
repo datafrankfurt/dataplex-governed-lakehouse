@@ -20,7 +20,7 @@ a bank team can run it, review it and extend it.
 3. **Meaning.** A business glossary of 18 terms with CRR and ISO references, linked to the columns that implement them.
 4. **Accountability.** Owner, steward, source, refresh, classification and regulatory reference on every table, and critical data elements flagged at column level.
 5. **Protection.** A four-level classification. Confidential and Restricted columns are enforced with policy tags and demonstrated with an analyst and a steward persona.
-6. **Trust.** 19 data quality rules in 3 scans, covering keys, formats, referential integrity, the capital stack and the CRR Pillar 1 minimum, plus data profiles and automatic lineage.
+6. **Trust.** 26 data quality rules in 4 scans, covering keys, formats, referential integrity, the capital stack and the CRR Pillar 1 minimum, plus data profiles and automatic lineage.
 7. **Everything as code.** Terraform, SQL and YAML in Git, so every change to a definition, rule or permission is reviewable.
 
 ## Result

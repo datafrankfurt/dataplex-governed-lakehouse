@@ -21,7 +21,7 @@ added so that confidential and personal data can be protected in a realistic way
 | Governance capability | How it is implemented | Where |
 |---|---|---|
 | Domain and zone structure | Dataplex lake `finance` with a **raw** zone (GCS + BigQuery) and a **curated** zone (BigQuery) | `terraform/lake.tf` |
-| Business glossary | 25 terms in 5 categories (CET1 ratio, TREA, leverage ratio, total equity, LEI, ESEF report …) with CRR / IFRS / ISO references | `metadata/glossary.yaml` |
+| Business glossary | 24 terms in 5 categories (CET1 ratio, TREA, leverage ratio, total equity, LEI, ESEF report …) with CRR / IFRS / ISO references | `metadata/glossary.yaml` |
 | Term-to-column links | Each curated column is "defined by" its glossary term (38 links) | `terraform/catalog.tf` |
 | Ownership and metadata | `governance` aspect on every table: owner, steward, source, refresh, classification, regulation, retention, licence | `metadata/table_aspects.yaml` |
 | Critical data elements | `critical-data-element` aspect on key columns (BCBS 239 style) | `metadata/table_aspects.yaml` |
