@@ -11,6 +11,8 @@ the synthetic client_coverage table is never used here.
 import csv
 import datetime as dt
 import json
+import os
+import re
 import sys
 from collections import defaultdict
 from decimal import Decimal, InvalidOperation
@@ -47,7 +49,7 @@ def main(eba_csv, gleif_csv, out_json):
     with open(eba_csv, newline="", encoding="utf-8-sig") as f:
         for row in csv.DictReader(f):
             lei, item, period = row["LEI_Code"].strip(), row["Item"].strip(), row["Period"].strip()
-            if not lei or item not in ITEMS or len(period) != 6:
+            if not re.fullmatch(r"[A-Z0-9]{20}", lei) or lei == "X" * 20 or item not in ITEMS or len(period) != 6:
                 continue
             if any((row.get(b) or "0").strip() not in ("0", "") for b in BREAKDOWNS):
                 continue
@@ -101,6 +103,7 @@ def main(eba_csv, gleif_csv, out_json):
         },
         "banks": banks,
     }
+    os.makedirs(os.path.dirname(out_json) or ".", exist_ok=True)
     with open(out_json, "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, separators=(",", ":"))
     print(f"Wrote {len(banks)} banks, {len(dates)} reference dates to {out_json}")

@@ -105,9 +105,8 @@ def main(eba_csv, out_csv):
         publish = day(((payload.get("meta") or {}).get("goldenCopy") or {}).get("publishDate"))
         for rec in payload.get("data", []):
             rows[rec["attributes"]["lei"]] = flatten(rec, publish)
-            links[rec["attributes"]["lei"]] = (
-                rec.get("relationships", {}).get("ultimate-parent", {}).get("links", {}).get("related")
-            )
+            parent_links = rec.get("relationships", {}).get("ultimate-parent", {}).get("links", {})
+            links[rec["attributes"]["lei"]] = parent_links.get("lei-record") or parent_links.get("related")
         print(f"  fetched {min(i + BATCH, len(leis))}/{len(leis)}")
 
     missing = [lei for lei in leis if lei not in rows]
