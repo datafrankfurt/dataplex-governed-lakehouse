@@ -96,12 +96,15 @@ gcloud auth login && gcloud auth application-default login
 
 cp terraform/terraform.tfvars.example terraform/terraform.tfvars   # set project_id and demo_operator
 
-make infra   PROJECT=my-project   # lake, zones, datasets, tables, policy tags, glossary, aspect types, scans
-make data    PROJECT=my-project   # download EBA + GLEIF, land raw, build curated tables
-make catalog PROJECT=my-project   # attach governance and CDE aspects
-make dq      PROJECT=my-project   # run quality and profile scans
-make demo    PROJECT=my-project   # column-level security: analyst vs. steward
+make infra   PROJECT=my-project AUTO_APPROVE=1   # lake, zones, datasets, tables, policy tags, glossary, aspect types, scans
+make data    PROJECT=my-project                  # download EBA + GLEIF, land raw, build curated tables
+make catalog PROJECT=my-project                  # attach governance and CDE aspects
+make dq      PROJECT=my-project                  # run quality and profile scans
+make demo    PROJECT=my-project                  # column-level security: analyst vs. steward
 ```
+
+Every step after `infra` first checks that the infrastructure exists and stops with a clear message if not.
+`make all PROJECT=my-project AUTO_APPROVE=1` runs everything in one go.
 
 Expected output of `make demo` (wording of the error may differ):
 

@@ -12,7 +12,11 @@ run_as() {
   local persona="$1" sql="$2"
   local sa="demo-${persona}@${PROJECT}.iam.gserviceaccount.com"
   local token
-  token="$(gcloud auth print-access-token --impersonate-service-account="$sa" 2>/dev/null)"
+  if ! token="$(gcloud auth print-access-token --impersonate-service-account="$sa" 2>/dev/null)"; then
+    echo "ERROR: cannot impersonate $sa. Check demo_operator in terraform.tfvars and re-run 'make infra'." >&2
+    echo "       New IAM grants can take a minute or two to apply." >&2
+    exit 1
+  fi
   echo "---- as ${persona} (${sa})"
   echo "     ${sql}"
   curl -s -X POST "https://bigquery.googleapis.com/bigquery/v2/projects/${PROJECT}/queries" \
