@@ -6,7 +6,7 @@ name: Bank lookup app
 on:
   push:
     branches: [main]
-    paths: ["app/**", "scripts/build_app_data.py", "scripts/fetch_gleif.py", ".github/workflows/bank-lookup-app.yml"]
+    paths: ["app/**", "scripts/build_app_data.py", "scripts/fetch_gleif.py", "scripts/fetch_esef.py", ".github/workflows/bank-lookup-app.yml"]
   schedule:
     - cron: "0 5 3 * *"
   workflow_dispatch:
@@ -44,8 +44,13 @@ jobs:
       - name: Fetch GLEIF reference data for those banks
         run: python3 scripts/fetch_gleif.py data/raw/eba/tr_oth.csv data/raw/gleif/lei_records.csv
 
+      - name: Fetch ESEF annual reports (listed banks)
+        timeout-minutes: 60
+        continue-on-error: true   # the app still works without annual reports
+        run: python3 scripts/fetch_esef.py data/raw/eba/tr_oth.csv data/raw/esef
+
       - name: Build app data
-        run: python3 scripts/build_app_data.py data/raw/eba/tr_oth.csv data/raw/gleif/lei_records.csv app/data/banks.json
+        run: python3 scripts/build_app_data.py data/raw/eba/tr_oth.csv data/raw/gleif/lei_records.csv app/data/banks.json data/raw/esef
 
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

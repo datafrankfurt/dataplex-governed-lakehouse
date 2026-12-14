@@ -353,3 +353,117 @@ resource "google_dataplex_datascan" "profile" {
     catalog_publishing_enabled = true
   }
 }
+
+# --- rpt_bank_balance_sheet (ESEF annual reports) ----------------------------
+resource "google_dataplex_datascan" "dq_balance_sheet" {
+  data_scan_id = "dq-rpt-bank-balance-sheet"
+  location     = var.region
+  display_name = "DQ: bank balance sheets (ESEF)"
+  description  = "Accounting identity, timeliness and cross-source reconciliation of annual report figures."
+
+  data {
+    resource = "${local.bq_resource}/${google_bigquery_table.curated["rpt_bank_balance_sheet"].table_id}"
+  }
+
+  execution_spec {
+    trigger {
+      on_demand {}
+    }
+  }
+
+  timeouts {
+    create = "30m"
+    update = "30m"
+    delete = "20m"
+  }
+
+  data_quality_spec {
+    catalog_publishing_enabled = true
+
+    post_scan_actions {
+      bigquery_export {
+        results_table = local.dq_results
+      }
+    }
+
+    rules {
+      name        = "one-row-per-bank-and-year"
+      dimension   = "UNIQUENESS"
+      description = "One balance sheet per LEI and fiscal year end."
+      sql_assertion {
+        sql_statement = <<-SQL
+          SELECT lei, fiscal_year_end
+          FROM $${data()}
+          GROUP BY lei, fiscal_year_end
+          HAVING COUNT(*) > 1
+        SQL
+      }
+    }
+
+    rules {
+      name        = "total-assets-reported"
+      column      = "total_assets_mn"
+      dimension   = "COMPLETENESS"
+      threshold   = 0.95
+      description = "Total assets is tagged with the standard IFRS concept in at least 95% of reports."
+      non_null_expectation {}
+    }
+
+    rules {
+      name        = "currency-iso4217"
+      column      = "currency"
+      dimension   = "VALIDITY"
+      threshold   = 1.0
+      ignore_null = true
+      description = "Reporting currency is a 3-letter ISO 4217 code."
+      regex_expectation {
+        regex = "^[A-Z]{3}$"
+      }
+    }
+
+    rules {
+      name        = "balance-sheet-balances"
+      dimension   = "ACCURACY"
+      threshold   = 1.0
+      description = "Total assets = total liabilities + total equity, within 0.5% (rounding)."
+      row_condition_expectation {
+        sql_expression = "total_assets_mn IS NULL OR total_liabilities_mn IS NULL OR total_equity_mn IS NULL OR ABS(total_assets_mn - total_liabilities_mn - total_equity_mn) <= 0.005 * ABS(total_assets_mn)"
+      }
+    }
+
+    rules {
+      name        = "report-is-recent"
+      column      = "fiscal_year_end"
+      dimension   = "FRESHNESS"
+      threshold   = 0.9
+      description = "At least 90% of annual reports are for a fiscal year ending in the last 24 months."
+      row_condition_expectation {
+        sql_expression = "fiscal_year_end >= DATE_SUB(CURRENT_DATE(), INTERVAL 24 MONTH)"
+      }
+    }
+
+    rules {
+      name        = "reconciles-to-eba-total-assets"
+      dimension   = "CONSISTENCY"
+      threshold   = 0.8
+      description = "Annual report total assets within 15% of the EBA figure for the same date (EUR reporters). Differences are expected where prudential and accounting consolidation scopes differ; each failure is a reconciliation item to explain."
+      row_condition_expectation {
+        sql_expression = "currency != 'EUR' OR eba_total_assets_eur_mn IS NULL OR total_assets_mn IS NULL OR ABS(total_assets_mn - eba_total_assets_eur_mn) <= 0.15 * eba_total_assets_eur_mn"
+      }
+    }
+
+    rules {
+      name        = "bank-in-reference-data"
+      dimension   = "CONSISTENCY"
+      description = "Every bank exists in dim_reporting_entity (referential integrity)."
+      sql_assertion {
+        sql_statement = <<-SQL
+          SELECT b.lei
+          FROM $${data()} AS b
+          LEFT JOIN `${var.project_id}.${local.curated_ds}.dim_reporting_entity` AS e USING (lei)
+          WHERE e.lei IS NULL
+        SQL
+      }
+    }
+  }
+}

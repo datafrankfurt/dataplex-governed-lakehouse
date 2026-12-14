@@ -28,6 +28,8 @@ locals {
     fct_supervisory_metric = "EBA 2025 Transparency Exercise facts (other templates: capital, leverage, P&L, balance sheet). One row per bank, period, item and breakdown."
     dim_supervisory_item   = "EBA transparency item codes with labels and units."
     rpt_bank_capital_kpis  = "Capital and balance sheet KPIs per bank and reference date. Report-ready."
+    fct_annual_report_fact = "Numeric facts from each listed bank's latest ESEF annual report (IFRS consolidated statements, filings.xbrl.org)."
+    rpt_bank_balance_sheet = "Headline IFRS balance sheet and P&L per listed bank from its latest ESEF annual report, reconciled to EBA total assets."
     client_coverage        = "SYNTHETIC internal coverage data (relationship manager, internal rating and limit) used to demonstrate column-level security."
   }
 }

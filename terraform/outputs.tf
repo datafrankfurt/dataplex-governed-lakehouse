@@ -24,6 +24,7 @@ output "data_scans" {
       google_dataplex_datascan.dq_reporting_entity.data_scan_id,
       google_dataplex_datascan.dq_supervisory_metric.data_scan_id,
       google_dataplex_datascan.dq_capital_kpis.data_scan_id,
+      google_dataplex_datascan.dq_balance_sheet.data_scan_id,
     ],
     [for s in google_dataplex_datascan.profile : s.data_scan_id],
   )

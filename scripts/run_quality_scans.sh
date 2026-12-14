@@ -5,7 +5,7 @@ set -euo pipefail
 PROJECT="${1:?usage: $0 <project_id> [region]}"
 REGION="${2:-europe-west3}"
 
-SCANS=(dq-dim-reporting-entity dq-fct-supervisory-metric dq-rpt-bank-capital-kpis
+SCANS=(dq-dim-reporting-entity dq-fct-supervisory-metric dq-rpt-bank-capital-kpis dq-rpt-bank-balance-sheet
        profile-dim-reporting-entity profile-rpt-bank-capital-kpis)
 
 for scan in "${SCANS[@]}"; do

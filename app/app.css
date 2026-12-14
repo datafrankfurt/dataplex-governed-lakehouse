@@ -74,3 +74,10 @@ td.data { font-size: 13px; }
 .plain { margin: var(--space-3) 0 0; padding-left: 1.1em; max-width: 60ch; }
 .plain li + li { margin-top: var(--space-2); }
 .source-note { margin-top: var(--space-6); }
+
+/* annual report */
+.annual { margin-top: var(--space-12); padding-top: var(--space-8); border-top: 1px solid var(--line); }
+.annual .caption { max-width: 80ch; }
+.checks { margin: var(--space-4) 0; }
+tr.strong td { font-weight: 600; }
+.note-inline { margin: 0; max-width: 70ch; color: var(--ink-muted); }

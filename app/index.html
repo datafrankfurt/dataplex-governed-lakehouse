@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>EU bank lookup · Data Frankfurt</title>
-  <meta name="description" content="Look up an EU bank by name or LEI: capital ratios, leverage, balance sheet and legal entity data from public EBA and GLEIF sources.">
+  <meta name="description" content="Look up an EU bank by name or LEI: capital ratios, annual report balance sheet and legal entity data from public EBA, ESEF and GLEIF sources.">
   <meta name="theme-color" content="#f6f5f1" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0e161d" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -34,9 +34,9 @@
     <section class="hero">
       <div class="wrap hero__inner hero__inner--app">
         <div>
-          <p class="eyebrow">Public data · EBA 2025 Transparency Exercise · GLEIF</p>
+          <p class="eyebrow">Public data · EBA · GLEIF · ESEF annual reports</p>
           <h1 class="display">EU bank lookup</h1>
-          <p class="lede">Type a bank's name or LEI to see its capital ratios, balance sheet and legal entity data.</p>
+          <p class="lede">Type a bank's name or LEI to see its capital ratios, annual report balance sheet and legal entity data.</p>
 
           <div class="search" role="search">
             <label class="label" for="q">Financial institution</label>
@@ -71,14 +71,17 @@
             <p><strong>Legal entity data:</strong> GLEIF LEI records
               (<a href="https://www.gleif.org/en/lei-data/gleif-golden-copy">golden copy</a> of <span class="data" id="about-gleif">–</span>),
               made available under CC0 per the <a href="https://www.gleif.org/en/meta/lei-data-terms-of-use">GLEIF LEI data terms of use</a>.</p>
+            <p><strong>Annual report balance sheets:</strong> ESEF annual financial reports, which issuers listed on EU regulated markets must publish, read from
+              <a href="https://filings.xbrl.org/docs/about">filings.xbrl.org</a> (XBRL International), which states that there are no restrictions on how the data can be used.
+              Only listed banks file ESEF reports. The latest available report is shown.</p>
           </div>
           <div>
             <h3 class="heading-md">What it is and isn't</h3>
             <ul class="plain">
               <li>An independent demo by DataFrankfurt. It is <strong>not affiliated with, endorsed by or connected to</strong> the EBA, GLEIF or any bank shown.</li>
               <li><strong>Not investment, credit or regulatory advice</strong>, and not a rating. Figures are as reported by the banks to their supervisors for the dates shown.</li>
-              <li>DataFrankfurt selected eight headline items and joined them to GLEIF by LEI. Processing can introduce errors: before relying on a figure, check it in the original EBA report and GLEIF record linked on each bank page.</li>
-              <li>Amounts are in EUR million as reported. Ratios are on a transitional basis unless marked "fully loaded". Profit or loss is year to date.</li>
+              <li>DataFrankfurt selected headline items from each source and joined them by LEI. Processing can introduce errors: before relying on a figure, check it in the original EBA report, annual report and GLEIF record linked on each bank page.</li>
+              <li>EBA amounts are in EUR million as reported; annual report amounts are in millions of the reporting currency. Ratios are on a transitional basis unless marked "fully loaded". Profit or loss is year to date.</li>
               <li>No personal data and no internal data. The synthetic demo table used in the lakehouse project for access-control demos is not part of this app.</li>
             </ul>
           </div>
@@ -90,7 +93,7 @@
   <footer class="site-footer">
     <div class="wrap site-footer__inner">
       <span class="brand brand--small"><img src="assets/logo-tile.svg" width="20" height="20" alt=""> DataFrankfurt</span>
-      <span class="muted">Data: EBA, GLEIF · Built from the <a href="https://github.com/datafrankfurt/dataplex-governed-lakehouse">governed lakehouse</a> project</span>
+      <span class="muted">Data: EBA, GLEIF, ESEF via filings.xbrl.org · Built from the <a href="https://github.com/datafrankfurt/dataplex-governed-lakehouse">governed lakehouse</a> project</span>
       <a href="https://versteckmich.de/datafrankfurt/impressum">Impressum</a>
     </div>
   </footer>

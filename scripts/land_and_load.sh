@@ -34,8 +34,24 @@ bq --project_id="$PROJECT" load --replace --source_format=CSV --skip_leading_row
   --allow_quoted_newlines --encoding=UTF-8 \
   finance_raw.gleif_lei_records "$BUCKET/gleif/lei_records/load_date=$LOAD_DATE/lei_records.csv" "$GLEIF_SCHEMA"
 
+ESEF_DIR="data/raw/esef"
+HAVE_ESEF=""
+if [[ -s "$ESEF_DIR/esef_filings.csv" ]]; then
+  HAVE_ESEF=1
+  gcloud storage cp "$ESEF_DIR"/*.csv "$BUCKET/esef/load_date=$LOAD_DATE/" --project "$PROJECT"
+  for t in esef_filings esef_facts; do
+    SCHEMA="$(head -1 "$ESEF_DIR/$t.csv" | tr -d '\r' | sed 's/,/:STRING,/g; s/$/:STRING/')"
+    bq --project_id="$PROJECT" load --replace --source_format=CSV --skip_leading_rows=1 \
+      --allow_quoted_newlines --encoding=UTF-8 \
+      "finance_raw.$t" "$BUCKET/esef/load_date=$LOAD_DATE/$t.csv" "$SCHEMA"
+  done
+else
+  echo "WARNING: no ESEF files in $ESEF_DIR, skipping the annual report tables"
+fi
+
 echo "== 3. Build curated tables (lineage is captured automatically)"
 for sql in sql/curated/*.sql; do
+  if [[ -z "$HAVE_ESEF" && ( "$sql" == *annual_report* || "$sql" == *balance_sheet* ) ]]; then continue; fi
   echo "   $sql"
   bq --project_id="$PROJECT" query --quiet --use_legacy_sql=false < "$sql"
 done

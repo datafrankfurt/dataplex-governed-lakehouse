@@ -42,6 +42,61 @@
     if (a >= 1000) return "€" + (v / 1000).toLocaleString("en", { maximumFractionDigits: 1, minimumFractionDigits: 1 }) + " bn";
     return "€" + v.toLocaleString("en", { maximumFractionDigits: 0 }) + " mn";
   }
+  function money(v, cur) {
+    if (v == null) return "–";
+    var sym = cur === "EUR" ? "€" : (cur ? cur + " " : "");
+    var a = Math.abs(v);
+    if (a >= 1000) return sym + (v / 1000).toLocaleString("en", { maximumFractionDigits: 1, minimumFractionDigits: 1 }) + " bn";
+    return sym + v.toLocaleString("en", { maximumFractionDigits: 0 }) + " mn";
+  }
+  var AR_ROWS = [
+    { key: "total_assets", label: "Total assets", strong: true },
+    { key: "cash_central_banks", label: "Cash and central bank balances" },
+    { key: "loans_banks", label: "Loans and advances to banks" },
+    { key: "loans_customers", label: "Loans and advances to customers" },
+    { key: "total_liabilities", label: "Total liabilities", strong: true },
+    { key: "deposits_banks", label: "Deposits from banks" },
+    { key: "deposits_customers", label: "Deposits from customers" },
+    { key: "total_equity", label: "Total equity", strong: true },
+    { key: "equity_owners", label: "of which owners of the parent" },
+    { key: "profit_loss", label: "Profit or loss for the year", strong: true }
+  ];
+
+  function annualReport(bank) {
+    var ar = bank.annual_report;
+    if (!ar) {
+      return '<div class="annual"><h3 class="heading-md block-title">Annual report balance sheet (IFRS)</h3>' +
+        '<p class="note-inline">No ESEF annual report found for this LEI. Only issuers listed on an EU regulated market have to file one, so unlisted and many state-owned banks have none.</p></div>';
+    }
+    var c = ar.current, p = ar.prior, cur = ar.currency;
+    var rows = AR_ROWS.filter(function (r) { return c[r.key] != null || p[r.key] != null; }).map(function (r) {
+      var ch = (c[r.key] != null && p[r.key]) ? (c[r.key] / p[r.key] - 1) * 100 : null;
+      return "<tr" + (r.strong ? ' class="strong"' : "") + "><td>" + esc(r.label) + '</td><td class="data">' + esc(money(c[r.key], cur)) +
+        '</td><td class="data">' + esc(money(p[r.key], cur)) + '</td><td class="data">' +
+        (ch == null ? "–" : '<span class="' + (ch >= 0 ? "delta-up" : "delta-down") + '">' + (ch >= 0 ? "+" : "") + ch.toFixed(1) + "%</span>") + "</td></tr>";
+    }).join("");
+    var checks = [];
+    if (c.total_assets != null && c.total_liabilities != null && c.total_equity != null) {
+      var gap = c.total_assets - c.total_liabilities - c.total_equity;
+      var ok = Math.abs(gap) <= 0.005 * Math.abs(c.total_assets);
+      checks.push('<li class="chip ' + (ok ? "chip--ok" : "chip--warn") + '">Assets = liabilities + equity ' + (ok ? "✓" : "differs by " + money(gap, cur)) + "</li>");
+    }
+    var eba = bank.periods.filter(function (x) { return x.date === ar.fiscal_year_end; })[0];
+    if (eba && eba.total_assets_eur_mn != null && c.total_assets != null && cur === "EUR") {
+      var diff = (c.total_assets / eba.total_assets_eur_mn - 1) * 100;
+      checks.push('<li class="chip ' + (Math.abs(diff) <= 15 ? "chip--ok" : "chip--warn") + '">vs EBA total assets ' + (diff >= 0 ? "+" : "") + diff.toFixed(1) + "%</li>");
+    }
+    return '<div class="annual"><h3 class="heading-md block-title">Annual report balance sheet (IFRS)</h3>' +
+      '<p class="caption">Consolidated statement of financial position from the ESEF annual financial report, fiscal year ending ' + esc(day(ar.fiscal_year_end)) +
+      ". Amounts in " + esc(cur || "reporting currency") + ".</p>" +
+      (checks.length ? '<ul class="chips checks">' + checks.join("") + "</ul>" : "") +
+      '<div class="table-wrap"><table><thead><tr><th>Item</th><th>' + esc(day(ar.fiscal_year_end)) + "</th><th>" + esc(day(ar.prior_year_end)) + "</th><th>Change</th></tr></thead><tbody>" +
+      rows + "</tbody></table></div>" +
+      '<p class="caption">Source: ESEF filing via filings.xbrl.org. Items a bank tags with its own extension concepts instead of the standard IFRS ones are not shown. ' +
+      "Annual report figures use the accounting scope of consolidation, EBA figures the prudential scope, so totals can differ." +
+      (ar.viewer_url ? ' <a href="' + esc(ar.viewer_url) + '">Open the annual report</a>.' : "") + "</p></div>";
+  }
+
   function day(iso) {
     if (!iso) return "–";
     var d = new Date(iso + "T00:00:00Z");
@@ -73,7 +128,8 @@
     $("facts").innerHTML =
       fact("Banks", data.banks.length) +
       fact("Latest EBA date", day(last)) +
-      fact("GLEIF as of", day(data.meta.gleif_publish_date));
+      fact("GLEIF as of", day(data.meta.gleif_publish_date)) +
+      (data.meta.esef_bank_count ? fact("With annual report", data.meta.esef_bank_count) : "");
     if (dates.length) $("about-dates").textContent = day(dates[0]) + " to " + day(last);
     $("about-gleif").textContent = day(data.meta.gleif_publish_date);
     statusEl.textContent = data.banks.length + " banks from the EBA 2025 Transparency Exercise. Data built " + day(data.meta.built_at) + ".";
@@ -186,6 +242,8 @@
       row("Ultimate parent", parent(bank), true) +
       "</dl>" +
       '<p class="caption">Source: GLEIF LEI data (CC0), golden copy of ' + esc(day(DATA.meta.gleif_publish_date)) + ".</p></div></div>";
+
+    html += annualReport(bank);
 
     $("result-body").innerHTML = html;
     $("result").hidden = false;

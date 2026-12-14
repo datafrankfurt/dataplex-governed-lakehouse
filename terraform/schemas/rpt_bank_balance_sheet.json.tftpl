@@ -1,0 +1,110 @@
+[
+  {
+    "name": "lei",
+    "type": "STRING",
+    "mode": "REQUIRED",
+    "description": "LEI of the bank."
+  },
+  {
+    "name": "legal_name",
+    "type": "STRING",
+    "mode": "NULLABLE",
+    "description": "Legal name from GLEIF."
+  },
+  {
+    "name": "filing_id",
+    "type": "STRING",
+    "mode": "NULLABLE",
+    "description": "filings.xbrl.org identifier of the ESEF filing."
+  },
+  {
+    "name": "fiscal_year_end",
+    "type": "DATE",
+    "mode": "REQUIRED",
+    "description": "Balance sheet date of the annual report."
+  },
+  {
+    "name": "currency",
+    "type": "STRING",
+    "mode": "NULLABLE",
+    "description": "ISO 4217 reporting currency. Amounts are in millions of this currency."
+  },
+  {
+    "name": "total_assets_mn",
+    "type": "NUMERIC",
+    "mode": "NULLABLE",
+    "description": "Total assets (ifrs-full:Assets), millions."
+  },
+  {
+    "name": "total_liabilities_mn",
+    "type": "NUMERIC",
+    "mode": "NULLABLE",
+    "description": "Total liabilities (ifrs-full:Liabilities), millions."
+  },
+  {
+    "name": "total_equity_mn",
+    "type": "NUMERIC",
+    "mode": "NULLABLE",
+    "description": "Total equity including non-controlling interests (ifrs-full:Equity), millions."
+  },
+  {
+    "name": "equity_attributable_to_owners_mn",
+    "type": "NUMERIC",
+    "mode": "NULLABLE",
+    "description": "Equity attributable to owners of the parent, millions."
+  },
+  {
+    "name": "cash_and_central_bank_balances_mn",
+    "type": "NUMERIC",
+    "mode": "NULLABLE",
+    "description": "Cash and balances at central banks (ifrs-full:CashAndBankBalancesAtCentralBanks), millions."
+  },
+  {
+    "name": "loans_to_customers_mn",
+    "type": "NUMERIC",
+    "mode": "NULLABLE",
+    "description": "Loans and advances to customers (ifrs-full:LoansAndAdvancesToCustomers), millions."
+  },
+  {
+    "name": "loans_to_banks_mn",
+    "type": "NUMERIC",
+    "mode": "NULLABLE",
+    "description": "Loans and advances to banks (ifrs-full:LoansAndAdvancesToBanks), millions."
+  },
+  {
+    "name": "deposits_from_customers_mn",
+    "type": "NUMERIC",
+    "mode": "NULLABLE",
+    "description": "Deposits from customers (ifrs-full:DepositsFromCustomers), millions."
+  },
+  {
+    "name": "deposits_from_banks_mn",
+    "type": "NUMERIC",
+    "mode": "NULLABLE",
+    "description": "Deposits from banks (ifrs-full:DepositsFromBanks), millions."
+  },
+  {
+    "name": "profit_loss_mn",
+    "type": "NUMERIC",
+    "mode": "NULLABLE",
+    "description": "Profit or loss for the financial year (ifrs-full:ProfitLoss), millions."
+  },
+  {
+    "name": "eba_total_assets_eur_mn",
+    "type": "NUMERIC",
+    "mode": "NULLABLE",
+    "description": "Total assets reported to the EBA for the same date (prudential scope), EUR million. For cross-source reconciliation."
+  },
+  {
+    "name": "report_viewer_url",
+    "type": "STRING",
+    "mode": "NULLABLE",
+    "description": "Link to the Inline XBRL viewer of the annual report."
+  },
+  {
+    "name": "loaded_at",
+    "type": "TIMESTAMP",
+    "mode": "NULLABLE",
+    "description": "Timestamp when the row was written by the curation job."
+  }
+]

@@ -28,4 +28,12 @@ else
   python3 scripts/fetch_gleif.py "$EBA_DIR/tr_oth.csv" "$GLEIF_DIR/lei_records.csv"
 fi
 
-ls -lh "$EBA_DIR" "$GLEIF_DIR"
+ESEF_DIR="data/raw/esef"
+if [[ -s "$ESEF_DIR/esef_filings.csv" && -z "${FORCE:-}" ]]; then
+  echo "ESEF annual reports already downloaded (FORCE=1 to refresh)"
+else
+  echo "Fetching ESEF annual reports from filings.xbrl.org (listed banks only, several minutes)"
+  python3 scripts/fetch_esef.py "$EBA_DIR/tr_oth.csv" "$ESEF_DIR"
+fi
+
+ls -lh "$EBA_DIR" "$GLEIF_DIR" "$ESEF_DIR"

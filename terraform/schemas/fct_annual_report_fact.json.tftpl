@@ -1,0 +1,62 @@
+[
+  {
+    "name": "lei",
+    "type": "STRING",
+    "mode": "REQUIRED",
+    "description": "LEI of the reporting bank."
+  },
+  {
+    "name": "filing_id",
+    "type": "STRING",
+    "mode": "NULLABLE",
+    "description": "filings.xbrl.org identifier of the ESEF filing."
+  },
+  {
+    "name": "concept",
+    "type": "STRING",
+    "mode": "REQUIRED",
+    "description": "XBRL concept, e.g. ifrs-full:Assets."
+  },
+  {
+    "name": "period_start",
+    "type": "DATE",
+    "mode": "NULLABLE",
+    "description": "Start of a duration period (P&L items). NULL for balance sheet (instant) items."
+  },
+  {
+    "name": "period_end",
+    "type": "DATE",
+    "mode": "REQUIRED",
+    "description": "Balance sheet date or end of the duration period."
+  },
+  {
+    "name": "currency",
+    "type": "STRING",
+    "mode": "NULLABLE",
+    "description": "ISO 4217 currency of the value."
+  },
+  {
+    "name": "value",
+    "type": "NUMERIC",
+    "mode": "NULLABLE",
+    "description": "Reported value in units of the currency (not millions)."
+  },
+  {
+    "name": "decimals",
+    "type": "INT64",
+    "mode": "NULLABLE",
+    "description": "XBRL decimals attribute: -6 means rounded to millions."
+  },
+  {
+    "name": "source_url",
+    "type": "STRING",
+    "mode": "NULLABLE",
+    "description": "xBRL-JSON file the fact was read from."
+  },
+  {
+    "name": "loaded_at",
+    "type": "TIMESTAMP",
+    "mode": "NULLABLE",
+    "description": "Timestamp when the row was written by the curation job."
+  }
+]

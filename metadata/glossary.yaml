@@ -78,9 +78,58 @@ terms:
   - id: total-assets
     category: balance-sheet-and-pnl
     display_name: Total assets
-    description: Total assets on the prudential (FINREP) balance sheet, in EUR million.
+    description: >-
+      Sum of all assets on the balance sheet. Note the scope difference: EBA
+      figures follow the prudential (regulatory) consolidation, annual reports
+      the accounting (IFRS) consolidation, so the two can differ.
     columns:
       - { table: rpt_bank_capital_kpis, column: total_assets_eur_mn }
+      - { table: rpt_bank_balance_sheet, column: total_assets_mn }
+      - { table: rpt_bank_balance_sheet, column: eba_total_assets_eur_mn }
+  - id: total-liabilities
+    category: balance-sheet-and-pnl
+    display_name: Total liabilities
+    description: Sum of all liabilities on the IFRS balance sheet (ifrs-full:Liabilities).
+    columns:
+      - { table: rpt_bank_balance_sheet, column: total_liabilities_mn }
+  - id: total-equity
+    category: balance-sheet-and-pnl
+    display_name: Total equity
+    description: >-
+      Residual interest in the assets after deducting liabilities, including
+      non-controlling interests (IAS 1, ifrs-full:Equity). Total assets =
+      total liabilities + total equity.
+    columns:
+      - { table: rpt_bank_balance_sheet, column: total_equity_mn }
+      - { table: rpt_bank_balance_sheet, column: equity_attributable_to_owners_mn }
+  - id: loans-to-customers
+    category: balance-sheet-and-pnl
+    display_name: Loans and advances to customers
+    description: Loans and advances to non-bank customers on the IFRS balance sheet.
+    columns:
+      - { table: rpt_bank_balance_sheet, column: loans_to_customers_mn }
+  - id: deposits-from-customers
+    category: balance-sheet-and-pnl
+    display_name: Deposits from customers
+    description: Deposits placed by non-bank customers, the main funding source of most banks.
+    columns:
+      - { table: rpt_bank_balance_sheet, column: deposits_from_customers_mn }
+  - id: esef-annual-report
+    category: balance-sheet-and-pnl
+    display_name: ESEF annual financial report
+    description: >-
+      Annual financial report that issuers listed on EU regulated markets must
+      publish in the European Single Electronic Format (Delegated Regulation
+      (EU) 2019/815): XHTML with IFRS consolidated statements tagged in Inline XBRL.
+    columns:
+      - { table: rpt_bank_balance_sheet, column: filing_id }
+      - { table: fct_annual_report_fact, column: filing_id }
+  - id: fiscal-year-end
+    category: reference-data
+    display_name: Fiscal year end
+    description: Balance sheet date of an annual financial report.
+    columns:
+      - { table: rpt_bank_balance_sheet, column: fiscal_year_end }
   - id: profit-or-loss
     category: balance-sheet-and-pnl
     display_name: Profit or loss for the year
@@ -89,6 +138,7 @@ terms:
       (FINREP statement of profit or loss). Compare periods using n_quarters.
     columns:
       - { table: rpt_bank_capital_kpis, column: profit_or_loss_eur_mn }
+      - { table: rpt_bank_balance_sheet, column: profit_loss_mn }
 
   # --- Credit risk (defined now, linked when the credit risk template is curated)
   - id: non-performing-exposure
@@ -120,6 +170,8 @@ terms:
       - { table: fct_supervisory_metric, column: lei }
       - { table: rpt_bank_capital_kpis, column: lei }
       - { table: client_coverage, column: lei }
+      - { table: rpt_bank_balance_sheet, column: lei }
+      - { table: fct_annual_report_fact, column: lei }
   - id: legal-entity-name
     category: reference-data
     display_name: Legal entity name
@@ -127,6 +179,7 @@ terms:
     columns:
       - { table: dim_reporting_entity, column: legal_name }
       - { table: rpt_bank_capital_kpis, column: legal_name }
+      - { table: rpt_bank_balance_sheet, column: legal_name }
   - id: ultimate-parent
     category: reference-data
     display_name: Ultimate parent

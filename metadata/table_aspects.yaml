@@ -57,6 +57,29 @@ tables:
       cet1_ratio: Key solvency indicator reported to management.
       total_risk_exposure_amount_eur_mn: Denominator of all capital ratios.
 
+  fct_annual_report_fact:
+    governance:
+      source_system: ESEF annual financial reports via filings.xbrl.org (XBRL International)
+      refresh_frequency: ANNUAL
+      data_classification: PUBLIC
+      regulatory_reference: Transparency Directive 2004/109/EC; ESEF Regulation (EU) 2019/815; IFRS
+      retention: 10 years
+      licence: filings.xbrl.org states no restrictions on use; reports are published by the issuers
+    critical_data_elements:
+      value: Reported amount behind every annual report figure.
+
+  rpt_bank_balance_sheet:
+    governance:
+      source_system: Derived from fct_annual_report_fact, dim_reporting_entity and rpt_bank_capital_kpis
+      refresh_frequency: ANNUAL
+      data_classification: PUBLIC
+      regulatory_reference: IAS 1 (statement of financial position); ESEF Regulation (EU) 2019/815
+      retention: 10 years
+      licence: Derived from public ESEF, EBA and GLEIF data
+    critical_data_elements:
+      total_assets_mn: Must reconcile to liabilities plus equity and to the EBA figure.
+      total_equity_mn: Basis for capital and leverage analysis.
+
   client_coverage:
     governance:
       source_system: SYNTHETIC demo data (generated in SQL)
