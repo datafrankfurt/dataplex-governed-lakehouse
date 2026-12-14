@@ -170,6 +170,22 @@ source is a natural next step.
 `client_coverage` is **synthetic**. Names are placeholders, e-mails use the reserved `example.com` domain and the
 ratings and limits are generated from a hash of the LEI. It contains no real bank-internal information.
 
+## EU bank lookup app
+
+[`app/`](app/) is a small static web app, in the DataFrankfurt style, where you type a bank's name or LEI and
+see its capital ratios, balance sheet and GLEIF entity data. It is published to GitHub Pages at
+**https://datafrankfurt.de/dataplex-governed-lakehouse/** by
+[`.github/workflows/bank-lookup-app.yml`](.github/workflows/bank-lookup-app.yml), which rebuilds
+`app/data/banks.json` from the public EBA and GLEIF sources (same item codes as the curated SQL). It uses public
+data only; the synthetic `client_coverage` table is never published.
+
+Preview locally after `make fetch`:
+
+```bash
+python3 scripts/build_app_data.py data/raw/eba/transparency_2025/tr_oth.csv data/raw/gleif/lei_records.csv app/data/banks.json
+python3 -m http.server -d app 8000   # open http://localhost:8000
+```
+
 ## Repository layout
 
 ```text
@@ -179,6 +195,7 @@ metadata/           glossary.yaml and table_aspects.yaml: the governance content
 sql/curated/        raw-to-curated transformations
 scripts/            download, load, catalog enrichment, quality scans, access demo
 docs/               governance model and case study
+app/                EU bank lookup web app (GitHub Pages)
 ```
 
 ## Next steps in a real engagement

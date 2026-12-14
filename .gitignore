@@ -7,3 +7,4 @@ terraform.tfvars
 crash.log
 __pycache__/
 .venv/
+app/data/banks.json

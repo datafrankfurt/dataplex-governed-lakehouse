@@ -1,0 +1,58 @@
+# Builds the EU bank lookup app (app/) from public EBA and GLEIF data and
+# publishes it to GitHub Pages. Runs on changes to the app, monthly (to pick
+# up GLEIF updates) and on demand.
+name: Bank lookup app
+
+on:
+  push:
+    branches: [main]
+    paths: ["app/**", "scripts/build_app_data.py", "scripts/fetch_gleif.py", ".github/workflows/bank-lookup-app.yml"]
+  schedule:
+    - cron: "0 5 3 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Download EBA transparency data (capital, leverage, P&L, balance sheet)
+        run: |
+          mkdir -p data/raw/eba data/raw/gleif
+          curl -fsSL --retry 3 -o data/raw/eba/tr_oth.csv \
+            https://www.eba.europa.eu/assets/TE2025/Full_database/883401/tr_oth.csv
+
+      - name: Fetch GLEIF reference data for those banks
+        run: python3 scripts/fetch_gleif.py data/raw/eba/tr_oth.csv data/raw/gleif/lei_records.csv
+
+      - name: Build app data
+        run: python3 scripts/build_app_data.py data/raw/eba/tr_oth.csv data/raw/gleif/lei_records.csv app/data/banks.json
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: app
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

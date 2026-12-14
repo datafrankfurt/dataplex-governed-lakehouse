@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>EU bank lookup · Data Frankfurt</title>
+  <meta name="description" content="Look up an EU bank by name or LEI: capital ratios, leverage, balance sheet and legal entity data from public EBA and GLEIF sources.">
+  <meta name="theme-color" content="#f6f5f1" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0e161d" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="brand.css">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap site-header__inner">
+      <a class="brand" href="https://datafrankfurt.de/" aria-label="Data Frankfurt, home">
+        <img src="assets/logo-tile.svg" width="32" height="32" alt="">
+        <span>DataFrankfurt</span>
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="#about">About the data</a>
+        <a href="https://github.com/datafrankfurt/dataplex-governed-lakehouse">Source</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="wrap hero__inner hero__inner--app">
+        <div>
+          <p class="eyebrow">Public data · EBA 2025 Transparency Exercise · GLEIF</p>
+          <h1 class="display">EU bank lookup</h1>
+          <p class="lede">Type a bank's name or LEI to see its capital ratios, balance sheet and legal entity data.</p>
+
+          <div class="search" role="search">
+            <label class="label" for="q">Financial institution</label>
+            <input id="q" type="search" autocomplete="off" spellcheck="false"
+                   placeholder="e.g. Deutsche Bank, BNP Paribas, 7LTWFZYICNSX8D621K86"
+                   aria-controls="suggestions" aria-expanded="false" aria-autocomplete="list" role="combobox">
+            <ul id="suggestions" class="suggestions" role="listbox" hidden></ul>
+          </div>
+          <p class="caption" id="status">Loading data…</p>
+        </div>
+        <dl class="facts" id="facts" aria-label="Dataset at a glance"></dl>
+      </div>
+    </section>
+
+    <section class="section" id="result" hidden>
+      <div class="wrap" id="result-body"></div>
+    </section>
+
+    <section id="about" class="section section--sunken">
+      <div class="wrap about">
+        <header class="section__head">
+          <p class="eyebrow">Disclaimer</p>
+          <h2 class="heading-lg">About this data</h2>
+        </header>
+        <div class="about__grid">
+          <div>
+            <h3 class="heading-md">Sources</h3>
+            <p><strong>Bank figures:</strong> European Banking Authority (EBA),
+              <a href="https://www.eba.europa.eu/risk-and-data-analysis/risk-analysis/eu-wide-transparency-exercise">2025 EU-wide Transparency Exercise</a>,
+              reference dates <span class="data" id="about-dates">30 Sep 2024 to 30 Jun 2025</span>. Reproduced with acknowledgement of the source, as the
+              <a href="https://eba.europa.eu/legal-notice">EBA legal notice</a> permits. The EBA discontinued the exercise after the 2025 edition, so these figures will not be updated.</p>
+            <p><strong>Legal entity data:</strong> GLEIF LEI records
+              (<a href="https://www.gleif.org/en/lei-data/gleif-golden-copy">golden copy</a> of <span class="data" id="about-gleif">–</span>),
+              made available under CC0 per the <a href="https://www.gleif.org/en/meta/lei-data-terms-of-use">GLEIF LEI data terms of use</a>.</p>
+          </div>
+          <div>
+            <h3 class="heading-md">What it is and isn't</h3>
+            <ul class="plain">
+              <li>An independent demo by DataFrankfurt. It is <strong>not affiliated with, endorsed by or connected to</strong> the EBA, GLEIF or any bank shown.</li>
+              <li><strong>Not investment, credit or regulatory advice</strong>, and not a rating. Figures are as reported by the banks to their supervisors for the dates shown.</li>
+              <li>DataFrankfurt selected eight headline items and joined them to GLEIF by LEI. Processing can introduce errors: before relying on a figure, check it in the original EBA report and GLEIF record linked on each bank page.</li>
+              <li>Amounts are in EUR million as reported. Ratios are on a transitional basis unless marked "fully loaded". Profit or loss is year to date.</li>
+              <li>No personal data and no internal data. The synthetic demo table used in the lakehouse project for access-control demos is not part of this app.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap site-footer__inner">
+      <span class="brand brand--small"><img src="assets/logo-tile.svg" width="20" height="20" alt=""> DataFrankfurt</span>
+      <span class="muted">Data: EBA, GLEIF · Built from the <a href="https://github.com/datafrankfurt/dataplex-governed-lakehouse">governed lakehouse</a> project</span>
+      <a href="https://versteckmich.de/datafrankfurt/impressum">Impressum</a>
+    </div>
+  </footer>
+
+  <noscript><p class="wrap noscript">This app needs JavaScript.</p></noscript>
+  <script src="app.js"></script>
+</body>
+</html>
