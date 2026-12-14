@@ -1,0 +1,69 @@
+# Governance metadata attached to each curated table in Knowledge Catalog
+# (formerly Dataplex Universal Catalog) by scripts/apply_catalog_aspects.py.
+#
+# "governance" is attached to the table itself.
+# "critical_data_elements" lists columns that get the critical-data-element
+# aspect (BCBS 239 style CDE flag).
+#
+# Replace the e-mail addresses with real owners before using this in a client.
+
+defaults:
+  data_owner: head-of-finance-data@example.com
+  data_steward: finance-data-steward@example.com
+
+tables:
+  dim_reporting_entity:
+    governance:
+      source_system: GLEIF LEI API (golden copy)
+      refresh_frequency: DAILY
+      data_classification: PUBLIC
+      regulatory_reference: ISO 17442; GLEIF Common Data File format
+      retention: Current version only; history in raw zone
+      licence: CC0 1.0 (GLEIF)
+    critical_data_elements:
+      lei: Primary key for counterparties across all reports.
+      registration_status: Lapsed LEIs signal outdated reference data.
+
+  fct_supervisory_metric:
+    governance:
+      source_system: EBA EU-wide Transparency Exercise 2025 (tr_oth.csv)
+      refresh_frequency: ANNUAL
+      data_classification: PUBLIC
+      regulatory_reference: CRR Article 92; EBA ITS on supervisory reporting
+      retention: 10 years
+      licence: EBA website re-use policy, source to be acknowledged
+    critical_data_elements:
+      amount: Reported value behind every supervisory KPI.
+      reference_date: Wrong periods break every time series.
+
+  dim_supervisory_item:
+    governance:
+      source_system: EBA EU-wide Transparency Exercise 2025 (tr_oth.csv)
+      refresh_frequency: ANNUAL
+      data_classification: PUBLIC
+      regulatory_reference: EBA Transparency data dictionary
+      retention: 10 years
+      licence: EBA website re-use policy, source to be acknowledged
+
+  rpt_bank_capital_kpis:
+    governance:
+      source_system: Derived from fct_supervisory_metric and dim_reporting_entity
+      refresh_frequency: ANNUAL
+      data_classification: INTERNAL
+      regulatory_reference: CRR Articles 92 and 429
+      retention: 10 years
+      licence: Derived from EBA and GLEIF data
+    critical_data_elements:
+      cet1_ratio: Key solvency indicator reported to management.
+      total_risk_exposure_amount_eur_mn: Denominator of all capital ratios.
+
+  client_coverage:
+    governance:
+      source_system: SYNTHETIC demo data (generated in SQL)
+      refresh_frequency: MONTHLY
+      data_classification: RESTRICTED
+      regulatory_reference: GDPR Article 5; MaRisk BTO 1.2
+      retention: Relationship duration plus 10 years
+      licence: Internal
+    critical_data_elements:
+      internal_credit_limit_eur_mn: Limit breaches must be detected.

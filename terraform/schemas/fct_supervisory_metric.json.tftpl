@@ -1,0 +1,104 @@
+[
+  {
+    "name": "lei",
+    "type": "STRING",
+    "mode": "REQUIRED",
+    "description": "LEI of the reporting bank."
+  },
+  {
+    "name": "nsa_country_code",
+    "type": "STRING",
+    "mode": "NULLABLE",
+    "description": "Country of the national supervisory authority (EBA field NSA)."
+  },
+  {
+    "name": "reference_date",
+    "type": "DATE",
+    "mode": "REQUIRED",
+    "description": "Last calendar day of the reporting period."
+  },
+  {
+    "name": "period",
+    "type": "STRING",
+    "mode": "NULLABLE",
+    "description": "Reporting period as delivered by EBA, YYYYMM."
+  },
+  {
+    "name": "item_code",
+    "type": "STRING",
+    "mode": "REQUIRED",
+    "description": "EBA transparency item code (see dim_supervisory_item)."
+  },
+  {
+    "name": "item_label",
+    "type": "STRING",
+    "mode": "NULLABLE",
+    "description": "EBA item label as delivered."
+  },
+  {
+    "name": "template_sheet",
+    "type": "STRING",
+    "mode": "NULLABLE",
+    "description": "Transparency template the item comes from, for example Capital, Leverage, P&L."
+  },
+  {
+    "name": "assets_fv",
+    "type": "STRING",
+    "mode": "NULLABLE",
+    "description": "EBA breakdown: fair value hierarchy / accounting portfolio (0 = not applicable)."
+  },
+  {
+    "name": "assets_stages",
+    "type": "STRING",
+    "mode": "NULLABLE",
+    "description": "EBA breakdown: IFRS 9 stage (0 = not applicable)."
+  },
+  {
+    "name": "exposure",
+    "type": "STRING",
+    "mode": "NULLABLE",
+    "description": "EBA breakdown: exposure type (0 = not applicable)."
+  },
+  {
+    "name": "financial_instruments",
+    "type": "STRING",
+    "mode": "NULLABLE",
+    "description": "EBA breakdown: financial instrument (0 = not applicable)."
+  },
+  {
+    "name": "amount",
+    "type": "NUMERIC",
+    "mode": "NULLABLE",
+    "description": "Reported value. Amounts in EUR million; ratios as decimal fractions (0.15 = 15%)."
+  },
+  {
+    "name": "n_quarters",
+    "type": "INT64",
+    "mode": "NULLABLE",
+    "description": "Number of quarters the P&L figure covers."
+  },
+  {
+    "name": "template_row",
+    "type": "STRING",
+    "mode": "NULLABLE",
+    "description": "Row reference in the EBA template."
+  },
+  {
+    "name": "template_column",
+    "type": "STRING",
+    "mode": "NULLABLE",
+    "description": "Column reference in the EBA template."
+  },
+  {
+    "name": "source_file",
+    "type": "STRING",
+    "mode": "NULLABLE",
+    "description": "Raw file the row was loaded from."
+  },
+  {
+    "name": "loaded_at",
+    "type": "TIMESTAMP",
+    "mode": "NULLABLE",
+    "description": "Timestamp when the row was written by the curation job."
+  }
+]

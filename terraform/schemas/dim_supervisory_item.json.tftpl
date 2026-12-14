@@ -1,0 +1,32 @@
+[
+  {
+    "name": "item_code",
+    "type": "STRING",
+    "mode": "REQUIRED",
+    "description": "EBA transparency item code. Primary key."
+  },
+  {
+    "name": "item_label",
+    "type": "STRING",
+    "mode": "NULLABLE",
+    "description": "Item label as published by EBA."
+  },
+  {
+    "name": "template_sheet",
+    "type": "STRING",
+    "mode": "NULLABLE",
+    "description": "Template the item belongs to."
+  },
+  {
+    "name": "unit",
+    "type": "STRING",
+    "mode": "NULLABLE",
+    "description": "RATIO or EUR_MN, derived from the label."
+  },
+  {
+    "name": "loaded_at",
+    "type": "TIMESTAMP",
+    "mode": "NULLABLE",
+    "description": "Timestamp when the row was written by the curation job."
+  }
+]

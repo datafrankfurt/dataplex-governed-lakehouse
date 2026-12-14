@@ -1,0 +1,184 @@
+# Business glossary for the finance domain.
+# Terraform reads this file and creates the glossary, its categories and
+# terms, and a "Defined by" link from each listed column to its term.
+# Business people can review and change this file without reading HCL.
+
+glossary:
+  id: finance-supervisory-glossary
+  display_name: Finance and supervisory glossary
+  description: >-
+    Agreed business definitions for EU bank supervisory disclosures and legal
+    entity reference data. Owner: Finance Data Office. Definitions follow the
+    CRR (Regulation (EU) No 575/2013), EBA reporting standards and ISO 17442.
+
+categories:
+  - id: capital-adequacy
+    display_name: Capital adequacy
+    description: Own funds, risk exposure and the ratios supervisors use to judge solvency.
+  - id: balance-sheet-and-pnl
+    display_name: Balance sheet and P&L
+    description: Accounting figures reported under FINREP.
+  - id: credit-risk
+    display_name: Credit risk
+    description: Exposure and asset quality concepts. Prepared for the credit risk templates (not yet curated).
+  - id: reference-data
+    display_name: Reference data
+    description: Identifiers and attributes of legal entities and reporting periods.
+  - id: internal-client-data
+    display_name: Internal client data
+    description: Bank-internal attributes of clients. Confidential or restricted.
+
+terms:
+  # --- Capital adequacy -----------------------------------------------------
+  - id: cet1-ratio
+    category: capital-adequacy
+    display_name: CET1 ratio
+    description: >-
+      Common Equity Tier 1 capital expressed as a percentage of the total risk
+      exposure amount (CRR Article 92(1)(a)). Pillar 1 minimum 4.5%, before
+      Pillar 2 and combined buffer requirements. Stored as a decimal fraction.
+    columns:
+      - { table: rpt_bank_capital_kpis, column: cet1_ratio }
+      - { table: rpt_bank_capital_kpis, column: cet1_ratio_fully_loaded }
+  - id: tier1-ratio
+    category: capital-adequacy
+    display_name: Tier 1 ratio
+    description: >-
+      Tier 1 capital (CET1 plus Additional Tier 1) as a percentage of the total
+      risk exposure amount (CRR Article 92(1)(b)). Pillar 1 minimum 6%.
+    columns:
+      - { table: rpt_bank_capital_kpis, column: tier1_ratio }
+  - id: total-capital-ratio
+    category: capital-adequacy
+    display_name: Total capital ratio
+    description: >-
+      Own funds (Tier 1 plus Tier 2) as a percentage of the total risk exposure
+      amount (CRR Article 92(1)(c)). Pillar 1 minimum 8%.
+    columns:
+      - { table: rpt_bank_capital_kpis, column: total_capital_ratio }
+  - id: total-risk-exposure-amount
+    category: capital-adequacy
+    display_name: Total risk exposure amount (TREA)
+    description: >-
+      Sum of risk-weighted exposure amounts for credit, market, operational and
+      other risks (CRR Article 92(3)). Denominator of the capital ratios.
+      Also called risk-weighted assets (RWA).
+    columns:
+      - { table: rpt_bank_capital_kpis, column: total_risk_exposure_amount_eur_mn }
+  - id: leverage-ratio
+    category: capital-adequacy
+    display_name: Leverage ratio
+    description: >-
+      Tier 1 capital divided by the total exposure measure, a non-risk-based
+      backstop (CRR Article 429). Minimum 3% (CRR Article 92(1)(d)).
+    columns:
+      - { table: rpt_bank_capital_kpis, column: leverage_ratio }
+
+  # --- Balance sheet and P&L -----------------------------------------------
+  - id: total-assets
+    category: balance-sheet-and-pnl
+    display_name: Total assets
+    description: Total assets on the prudential (FINREP) balance sheet, in EUR million.
+    columns:
+      - { table: rpt_bank_capital_kpis, column: total_assets_eur_mn }
+  - id: profit-or-loss
+    category: balance-sheet-and-pnl
+    display_name: Profit or loss for the year
+    description: >-
+      Net profit or loss attributable to the reporting period, year to date
+      (FINREP statement of profit or loss). Compare periods using n_quarters.
+    columns:
+      - { table: rpt_bank_capital_kpis, column: profit_or_loss_eur_mn }
+
+  # --- Credit risk (defined now, linked when the credit risk template is curated)
+  - id: non-performing-exposure
+    category: credit-risk
+    display_name: Non-performing exposure (NPE)
+    description: >-
+      Exposure that is 90 days or more past due or where the debtor is unlikely
+      to pay in full without realisation of collateral (CRR Article 47a, EBA
+      ITS on supervisory reporting). NPL ratio = non-performing loans divided
+      by total gross loans.
+  - id: exposure-class
+    category: credit-risk
+    display_name: Exposure class
+    description: >-
+      Regulatory category of a credit exposure under the standardised approach
+      (CRR Article 112) or the IRB approach (CRR Article 147), for example
+      Corporates, Retail or Central governments.
+
+  # --- Reference data ------------------------------------------------------
+  - id: lei
+    category: reference-data
+    display_name: Legal Entity Identifier (LEI)
+    description: >-
+      20-character identifier for legal entities defined by ISO 17442 and
+      issued through the Global LEI System (GLEIF). Primary key for
+      counterparties and reporting entities across all tables.
+    columns:
+      - { table: dim_reporting_entity, column: lei }
+      - { table: fct_supervisory_metric, column: lei }
+      - { table: rpt_bank_capital_kpis, column: lei }
+      - { table: client_coverage, column: lei }
+  - id: legal-entity-name
+    category: reference-data
+    display_name: Legal entity name
+    description: Official legal name of an entity as registered in the GLEIF database.
+    columns:
+      - { table: dim_reporting_entity, column: legal_name }
+      - { table: rpt_bank_capital_kpis, column: legal_name }
+  - id: ultimate-parent
+    category: reference-data
+    display_name: Ultimate parent
+    description: >-
+      Highest-level legal entity that consolidates the entity in its
+      consolidated financial statements, as reported to GLEIF (Level 2
+      "who owns whom" data).
+    columns:
+      - { table: dim_reporting_entity, column: ultimate_parent_lei }
+  - id: lei-registration-status
+    category: reference-data
+    display_name: LEI registration status
+    description: >-
+      Status of the LEI registration. ISSUED means the reference data is
+      current; LAPSED means it was not renewed by the next renewal date and
+      may be outdated.
+    columns:
+      - { table: dim_reporting_entity, column: registration_status }
+  - id: reference-date
+    category: reference-data
+    display_name: Reference date
+    description: Last calendar day of the period a reported figure refers to.
+    columns:
+      - { table: fct_supervisory_metric, column: reference_date }
+      - { table: rpt_bank_capital_kpis, column: reference_date }
+  - id: national-supervisory-authority
+    category: reference-data
+    display_name: National supervisory authority (NSA)
+    description: >-
+      Country of the national competent authority supervising the bank, as
+      given in the EBA disclosure.
+    columns:
+      - { table: dim_reporting_entity, column: nsa_country_code }
+      - { table: fct_supervisory_metric, column: nsa_country_code }
+
+  # --- Internal client data -----------------------------------------------
+  - id: relationship-manager
+    category: internal-client-data
+    display_name: Relationship manager
+    description: Employee responsible for the client relationship. Personal data (Restricted).
+    columns:
+      - { table: client_coverage, column: relationship_manager_name }
+      - { table: client_coverage, column: relationship_manager_email }
+  - id: internal-rating
+    category: internal-client-data
+    display_name: Internal rating
+    description: Counterparty rating from the bank's internal rating system. Confidential.
+    columns:
+      - { table: client_coverage, column: internal_rating }
+  - id: internal-credit-limit
+    category: internal-client-data
+    display_name: Internal credit limit
+    description: Maximum approved exposure to the client in EUR million. Confidential.
+    columns:
+      - { table: client_coverage, column: internal_credit_limit_eur_mn }

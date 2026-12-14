@@ -1,0 +1,80 @@
+[
+  {
+    "name": "lei",
+    "type": "STRING",
+    "mode": "REQUIRED",
+    "description": "LEI of the bank."
+  },
+  {
+    "name": "legal_name",
+    "type": "STRING",
+    "mode": "NULLABLE",
+    "description": "Legal name from GLEIF."
+  },
+  {
+    "name": "nsa_country_code",
+    "type": "STRING",
+    "mode": "NULLABLE",
+    "description": "Country of the national supervisory authority."
+  },
+  {
+    "name": "reference_date",
+    "type": "DATE",
+    "mode": "REQUIRED",
+    "description": "Reporting reference date."
+  },
+  {
+    "name": "cet1_ratio",
+    "type": "NUMERIC",
+    "mode": "NULLABLE",
+    "description": "Common Equity Tier 1 ratio, transitional (EBA item 2520140). Decimal fraction."
+  },
+  {
+    "name": "cet1_ratio_fully_loaded",
+    "type": "NUMERIC",
+    "mode": "NULLABLE",
+    "description": "CET1 ratio, fully loaded (EBA item 2520146). Often not reported."
+  },
+  {
+    "name": "tier1_ratio",
+    "type": "NUMERIC",
+    "mode": "NULLABLE",
+    "description": "Tier 1 capital ratio, transitional (EBA item 2520141)."
+  },
+  {
+    "name": "total_capital_ratio",
+    "type": "NUMERIC",
+    "mode": "NULLABLE",
+    "description": "Total capital ratio, transitional (EBA item 2520142)."
+  },
+  {
+    "name": "total_risk_exposure_amount_eur_mn",
+    "type": "NUMERIC",
+    "mode": "NULLABLE",
+    "description": "Total risk exposure amount in EUR million (EBA item 2520138)."
+  },
+  {
+    "name": "leverage_ratio",
+    "type": "NUMERIC",
+    "mode": "NULLABLE",
+    "description": "Leverage ratio, transitional Tier 1 definition (EBA item 2520905)."
+  },
+  {
+    "name": "total_assets_eur_mn",
+    "type": "NUMERIC",
+    "mode": "NULLABLE",
+    "description": "Total assets in EUR million (EBA item 2521010)."
+  },
+  {
+    "name": "profit_or_loss_eur_mn",
+    "type": "NUMERIC",
+    "mode": "NULLABLE",
+    "description": "Profit or loss for the year to date in EUR million (EBA item 2520335)."
+  },
+  {
+    "name": "loaded_at",
+    "type": "TIMESTAMP",
+    "mode": "NULLABLE",
+    "description": "Timestamp when the row was written by the curation job."
+  }
+]

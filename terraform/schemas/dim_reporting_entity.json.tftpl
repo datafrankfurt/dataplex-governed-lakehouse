@@ -1,0 +1,170 @@
+[
+  {
+    "name": "lei",
+    "type": "STRING",
+    "mode": "REQUIRED",
+    "description": "Legal Entity Identifier (ISO 17442), 20 characters. Primary key."
+  },
+  {
+    "name": "legal_name",
+    "type": "STRING",
+    "mode": "NULLABLE",
+    "description": "Legal name as registered with GLEIF."
+  },
+  {
+    "name": "legal_name_language",
+    "type": "STRING",
+    "mode": "NULLABLE",
+    "description": "Language code of the legal name."
+  },
+  {
+    "name": "legal_form_code",
+    "type": "STRING",
+    "mode": "NULLABLE",
+    "description": "ISO 20275 Entity Legal Form (ELF) code."
+  },
+  {
+    "name": "entity_category",
+    "type": "STRING",
+    "mode": "NULLABLE",
+    "description": "GLEIF entity category, for example GENERAL, BRANCH, FUND."
+  },
+  {
+    "name": "entity_status",
+    "type": "STRING",
+    "mode": "NULLABLE",
+    "description": "GLEIF entity status: ACTIVE or INACTIVE."
+  },
+  {
+    "name": "jurisdiction",
+    "type": "STRING",
+    "mode": "NULLABLE",
+    "description": "Legal jurisdiction (ISO 3166 country or subdivision code)."
+  },
+  {
+    "name": "legal_address_line",
+    "type": "STRING",
+    "mode": "NULLABLE",
+    "description": "First line of the legal (registered) address."
+  },
+  {
+    "name": "legal_address_city",
+    "type": "STRING",
+    "mode": "NULLABLE",
+    "description": "City of the legal address."
+  },
+  {
+    "name": "legal_address_region",
+    "type": "STRING",
+    "mode": "NULLABLE",
+    "description": "ISO 3166-2 region of the legal address."
+  },
+  {
+    "name": "legal_address_postal_code",
+    "type": "STRING",
+    "mode": "NULLABLE",
+    "description": "Postal code of the legal address."
+  },
+  {
+    "name": "legal_address_country",
+    "type": "STRING",
+    "mode": "NULLABLE",
+    "description": "ISO 3166-1 alpha-2 country of the legal address."
+  },
+  {
+    "name": "hq_address_line",
+    "type": "STRING",
+    "mode": "NULLABLE",
+    "description": "First line of the headquarters address."
+  },
+  {
+    "name": "hq_city",
+    "type": "STRING",
+    "mode": "NULLABLE",
+    "description": "City of the headquarters address."
+  },
+  {
+    "name": "hq_postal_code",
+    "type": "STRING",
+    "mode": "NULLABLE",
+    "description": "Postal code of the headquarters address."
+  },
+  {
+    "name": "hq_country",
+    "type": "STRING",
+    "mode": "NULLABLE",
+    "description": "ISO 3166-1 alpha-2 country of the headquarters address."
+  },
+  {
+    "name": "registration_status",
+    "type": "STRING",
+    "mode": "NULLABLE",
+    "description": "LEI registration status, for example ISSUED or LAPSED."
+  },
+  {
+    "name": "initial_registration_date",
+    "type": "DATE",
+    "mode": "NULLABLE",
+    "description": "Date the LEI was first issued."
+  },
+  {
+    "name": "last_update_date",
+    "type": "DATE",
+    "mode": "NULLABLE",
+    "description": "Date the LEI record was last updated."
+  },
+  {
+    "name": "next_renewal_date",
+    "type": "DATE",
+    "mode": "NULLABLE",
+    "description": "Date by which the LEI must be renewed to stay ISSUED."
+  },
+  {
+    "name": "managing_lou",
+    "type": "STRING",
+    "mode": "NULLABLE",
+    "description": "LEI of the Local Operating Unit that manages the record."
+  },
+  {
+    "name": "corroboration_level",
+    "type": "STRING",
+    "mode": "NULLABLE",
+    "description": "GLEIF corroboration level of the reference data."
+  },
+  {
+    "name": "bic",
+    "type": "STRING",
+    "mode": "NULLABLE",
+    "description": "BIC codes mapped to the LEI, separated by semicolons."
+  },
+  {
+    "name": "ultimate_parent_lei",
+    "type": "STRING",
+    "mode": "NULLABLE",
+    "description": "LEI of the ultimate accounting consolidating parent (GLEIF Level 2), if reported."
+  },
+  {
+    "name": "ultimate_parent_name",
+    "type": "STRING",
+    "mode": "NULLABLE",
+    "description": "Legal name of the ultimate parent."
+  },
+  {
+    "name": "nsa_country_code",
+    "type": "STRING",
+    "mode": "NULLABLE",
+    "description": "Country of the national supervisory authority, from the EBA sample."
+  },
+  {
+    "name": "gleif_publish_date",
+    "type": "DATE",
+    "mode": "NULLABLE",
+    "description": "Publish date of the GLEIF golden copy the record was read from."
+  },
+  {
+    "name": "loaded_at",
+    "type": "TIMESTAMP",
+    "mode": "NULLABLE",
+    "description": "Timestamp when the row was written by the curation job."
+  }
+]

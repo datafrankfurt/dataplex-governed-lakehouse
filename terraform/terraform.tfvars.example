@@ -1,0 +1,5 @@
+project_id    = "my-governed-lakehouse"
+demo_operator = "user:you@example.com"
+
+# region              = "europe-west3"   # Frankfurt (default)
+# enable_data_masking = true             # mask Confidential columns for analysts instead of denying access

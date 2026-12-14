@@ -1,0 +1,82 @@
+[
+  {
+    "name": "lei",
+    "type": "STRING",
+    "mode": "REQUIRED",
+    "description": "LEI of the covered bank."
+  },
+  {
+    "name": "legal_name",
+    "type": "STRING",
+    "mode": "NULLABLE",
+    "description": "Legal name from GLEIF."
+  },
+  {
+    "name": "coverage_desk",
+    "type": "STRING",
+    "mode": "NULLABLE",
+    "description": "Internal coverage desk responsible for the client."
+  },
+  {
+    "name": "relationship_manager_name",
+    "type": "STRING",
+    "mode": "NULLABLE",
+    "description": "Name of the relationship manager. Personal data. SYNTHETIC.",
+    "policyTags": {
+      "names": [
+        "${restricted}"
+      ]
+    }
+  },
+  {
+    "name": "relationship_manager_email",
+    "type": "STRING",
+    "mode": "NULLABLE",
+    "description": "E-mail of the relationship manager. Personal data. SYNTHETIC.",
+    "policyTags": {
+      "names": [
+        "${restricted}"
+      ]
+    }
+  },
+  {
+    "name": "internal_rating",
+    "type": "STRING",
+    "mode": "NULLABLE",
+    "description": "Internal counterparty rating. Confidential. SYNTHETIC.",
+    "policyTags": {
+      "names": [
+        "${confidential}"
+      ]
+    }
+  },
+  {
+    "name": "internal_credit_limit_eur_mn",
+    "type": "NUMERIC",
+    "mode": "NULLABLE",
+    "description": "Approved internal credit limit in EUR million. Confidential. SYNTHETIC.",
+    "policyTags": {
+      "names": [
+        "${confidential}"
+      ]
+    }
+  },
+  {
+    "name": "last_review_date",
+    "type": "DATE",
+    "mode": "NULLABLE",
+    "description": "Date of the last annual credit review. SYNTHETIC."
+  },
+  {
+    "name": "is_synthetic",
+    "type": "BOOL",
+    "mode": "NULLABLE",
+    "description": "Always TRUE: this table is generated demo data, not real bank information."
+  },
+  {
+    "name": "loaded_at",
+    "type": "TIMESTAMP",
+    "mode": "NULLABLE",
+    "description": "Timestamp when the row was written by the curation job."
+  }
+]
