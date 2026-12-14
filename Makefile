@@ -3,11 +3,16 @@ PROJECT ?= $(error Set PROJECT, e.g. make all PROJECT=my-gcp-project)
 REGION  ?= europe-west3
 TF_APPROVE := $(if $(AUTO_APPROVE),-auto-approve,)
 
-.PHONY: all infra check-infra fetch load data catalog dq demo destroy
+.PHONY: all tools infra check-infra fetch load data catalog dq demo destroy
 
 all: infra data catalog dq demo   ## Build everything end to end (stops at the first error)
 
-infra:       ## Terraform: APIs, bucket, datasets, lake, zones, policy tags, glossary, aspect types, scans
+tools:       ## Fail early if a required CLI is missing
+	@terraform version 2>/dev/null | grep -q "^Terraform v" || { echo "ERROR: terraform not found. Install it with: scripts/install_terraform.sh && export PATH=\"\$$HOME/bin:\$$PATH\""; exit 1; }
+	@for t in gcloud bq python3; do command -v $$t >/dev/null 2>&1 || { echo "ERROR: $$t not found."; exit 1; }; done
+	@python3 -c "import yaml" 2>/dev/null || { echo "ERROR: PyYAML missing. Run: pip install --user -r requirements.txt"; exit 1; }
+
+infra: tools ## Terraform: APIs, bucket, datasets, lake, zones, policy tags, glossary, aspect types, scans
 	terraform -chdir=terraform init -input=false
 	terraform -chdir=terraform apply -input=false $(TF_APPROVE) -var project_id=$(PROJECT)
 	@$(MAKE) --no-print-directory check-infra PROJECT=$(PROJECT)

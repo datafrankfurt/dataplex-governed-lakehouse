@@ -91,8 +91,9 @@ Terraform ≥ 1.6, Python 3.9+ and `make`. Your account needs Owner on the proje
 ```bash
 git clone https://github.com/datafrankfurt/dataplex-governed-lakehouse.git
 cd dataplex-governed-lakehouse
-pip install -r requirements.txt
-gcloud auth login && gcloud auth application-default login
+pip install --user -r requirements.txt
+terraform version 2>/dev/null | grep -q "^Terraform v" || { scripts/install_terraform.sh && export PATH="$HOME/bin:$PATH"; }   # Cloud Shell has no Terraform
+gcloud auth login && gcloud auth application-default login   # not needed in Cloud Shell
 
 cp terraform/terraform.tfvars.example terraform/terraform.tfvars   # set project_id and demo_operator
 
