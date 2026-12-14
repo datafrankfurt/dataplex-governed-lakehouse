@@ -17,7 +17,7 @@ a bank team can run it, review it and extend it.
 
 1. **Structure.** One Dataplex lake per domain (`finance`), a raw zone for data as delivered and a curated zone for typed, documented tables.
 2. **Data.** EBA 2025 Transparency Exercise for about 120 EU banks, enriched with GLEIF LEI reference data, plus a synthetic internal table with personal and confidential data.
-3. **Meaning.** A business glossary of 18 terms with CRR and ISO references, linked to the columns that implement them.
+3. **Meaning.** A business glossary of 24 terms with CRR and ISO references, linked to the columns that implement them.
 4. **Accountability.** Owner, steward, source, refresh, classification and regulatory reference on every table, and critical data elements flagged at column level.
 5. **Protection.** A four-level classification. Confidential and Restricted columns are enforced with policy tags and demonstrated with an analyst and a steward persona.
 6. **Trust.** 26 data quality rules in 4 scans, covering keys, formats, referential integrity, the capital stack and the CRR Pillar 1 minimum, plus data profiles and automatic lineage.
