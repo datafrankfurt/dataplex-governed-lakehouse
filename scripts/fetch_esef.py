@@ -31,6 +31,7 @@ HEADERS = {
     "Accept": "application/vnd.api+json, application/json",
 }
 PAUSE_SECONDS = 1.0
+TIME_BUDGET_SECONDS = int(os.environ.get("ESEF_TIME_BUDGET", "2400"))  # stop cleanly after 40 min
 BASE_DIMENSIONS = {"concept", "entity", "period", "unit", "language"}
 
 FILING_FIELDS = ["lei", "filing_id", "entity_name", "country", "period_end", "date_added",
@@ -40,9 +41,9 @@ FACT_FIELDS = ["lei", "filing_id", "concept", "period_start", "period_end", "uni
 
 def get_json(url):
     req = urllib.request.Request(url, headers=HEADERS)
-    for attempt in range(4):
+    for attempt in range(3):
         try:
-            with urllib.request.urlopen(req, timeout=300) as resp:
+            with urllib.request.urlopen(req, timeout=120) as resp:
                 return json.load(resp)
         except urllib.error.HTTPError as err:
             if err.code == 404:
@@ -123,9 +124,15 @@ def main(eba_csv, out_dir):
     xw.writeheader()
 
     found = 0
+    started = time.monotonic()
     for i, lei in enumerate(leis, 1):
+        if time.monotonic() - started > TIME_BUDGET_SECONDS:
+            print(f"Time budget reached after {i - 1} of {len(leis)} LEIs; stopping with what we have.")
+            break
+        t0 = time.monotonic()
         filing = latest_filing(lei)
         if not filing:
+            print(f"  [{i}/{len(leis)}] {lei}: no ESEF filing", flush=True)
             continue
         a = filing["attributes"]
         filing_id = str(a.get("fxo_id") or filing.get("id"))
@@ -150,7 +157,9 @@ def main(eba_csv, out_dir):
             "error_count": a.get("error_count") if a.get("error_count") is not None else "",
         })
         found += 1
-        print(f"  [{i}/{len(leis)}] {lei}: period end {a.get('period_end')}, {n} facts")
+        filings_out.flush()
+        facts_out.flush()
+        print(f"  [{i}/{len(leis)}] {lei}: period end {a.get('period_end')}, {n} facts, {time.monotonic() - t0:.0f}s", flush=True)
 
     filings_out.close()
     facts_out.close()
