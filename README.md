@@ -85,6 +85,8 @@ flowchart LR
 
 ## Quickstart (about 30 minutes)
 
+Tested end to end on Google Cloud (Cloud Shell, `europe-west3`) in December 2026.
+
 **You need:** a Google Cloud project with billing enabled (a fresh sandbox project is best), the `gcloud` CLI,
 Terraform ≥ 1.6, Python 3.9+ and `make`. Your account needs Owner on the project.
 
