@@ -8,3 +8,10 @@ crash.log
 __pycache__/
 .venv/
 app/data/banks.json
+# local logs and credentials (never commit)
+*.log
+.env
+*.pem
+*-key.json
+*credentials*.json
+service-account*.json
